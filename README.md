@@ -1,2 +1,2 @@
 # buggy_thingy
-arduino n shi
+arduino stuff
