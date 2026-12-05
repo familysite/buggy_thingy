@@ -1,0 +1,57 @@
+
+  
+//defines pin numbers 
+int ENA = 3; 
+//red 
+int ENB = 5; 
+//blue // A is left motor, B is right motor 
+int IN1 = 8; 
+// - left motor 
+
+int IN2 = 9; 
+// - left motor 
+
+int IN3 = 10; 
+// - right motor 
+
+int IN4 = 11;
+// - right motor 
+
+int lMotorSpeed = 255; 
+int rMotorSpeed = 200;
+
+int leftIRSensor = 10 ; // Left Sensor Pin
+int rightIRSensor = 13 ; // Right sensor Pin
+
+bool leftIRSensorValue;
+bool rightIRSensorValue; // Variables to hold value of sensors
+
+
+void setup() {
+// sets our pins to output
+pinMode(ENA, OUTPUT); 
+pinMode(ENB, OUTPUT);
+pinMode(IN1, OUTPUT);
+pinMode(IN2, OUTPUT); 
+pinMode(IN3, OUTPUT);
+pinMode(IN4, OUTPUT); 
+
+pinMode(leftIRSensor, INPUT);
+pinMode(rightIRSensor, INPUT);
+
+
+} void loop() { 
+// sets the speed of the motor to the MAXXXXXXX 
+analogWrite(ENA, lMotorSpeed); 
+analogWrite(ENB, rMotorSpeed); 
+
+leftIRSensorValue =digitalRead(leftIRSensor);
+rightIRSensorValue =digitalRead(rightIRSensor);
+
+// gets both motors in the forward moving position 
+digitalWrite(IN1, HIGH); 
+digitalWrite(IN2, LOW); 
+digitalWrite(IN3, HIGH); 
+digitalWrite(IN4, LOW); 
+}
+
