@@ -1,8 +1,8 @@
-int leftIRSensor = 10 ; # Left Sensor Pin
-int rightIRSensor = 13 ; # Right sensor Pin
+int leftIRSensor = 10 ; // Left Sensor Pin
+int rightIRSensor = 13 ; // Right sensor Pin
 
 bool leftIRSensorValue;
-bool rightIRSensorValue; # Variables to hold value of sensors
+bool rightIRSensorValue; // Variables to hold value of sensors
 
 void setup() {
   pinMode(leftIRSensor, INPUT);
@@ -11,6 +11,6 @@ void setup() {
 
 void loop() {
   leftIRSensorValue =digitalRead(leftIRSensor);
-  rightIRSensorValue =digitalRead(rightIRSensor); # reading ssensors and changing variables accordingly
+  rightIRSensorValue =digitalRead(rightIRSensor); // reading ssensors and changing variables accordingly
   }
   
