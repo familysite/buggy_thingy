@@ -1,0 +1,16 @@
+int leftIRSensor = ; # Left Sensor Pin
+int rightIRSensor = ; # Right sensor Pin
+
+bool leftIRSensorValue;
+bool rightIRSensorValue; # Variables to hold value of sensors
+
+void setup() {
+  pinMode(leftIRSensor,
+  pinMode(rightIRSensor,
+}
+
+void loop() {
+  leftIRSensorValue =_____leftIRSensor);
+  rightIRSensorValue =_____rightIRSensor); # reading ssensors and changing variables accordingly
+  }
+  
