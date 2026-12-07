@@ -20,7 +20,7 @@ int IN4 = 11;
 int lMotorSpeed = 255; 
 int rMotorSpeed = 200;
 
-int leftIRSensor = 10 ; // Left Sensor Pin
+int leftIRSensor = 12 ; // Left Sensor Pin
 int rightIRSensor = 13 ; // Right sensor Pin
 
 bool leftIRSensorValue;
