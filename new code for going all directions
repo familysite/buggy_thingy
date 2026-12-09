@@ -1,0 +1,73 @@
+
+const int ENA = 3; // Left motor PWM
+const int ENB = 5; // Right motor PWM
+
+const int IN1 = 8;  // Left motor dir A
+const int IN2 = 9;  // Left motor dir B
+const int IN3 = 10; // Right motor dir A
+const int IN4 = 11; // Right motor dir B
+
+const int leftIRSensor = 12;
+const int rightIRSensor = 13;
+
+
+const int baseSpeed = 160;
+const int turnFastSpeed = 170;
+const int turnSlowSpeed = 80; // Use 0 for coast/stop, or negative logic + reverse pins for pivot
+
+
+const bool WHITE_IS_HIGH = true;
+
+void setMotorLeft(int speed, bool forward) {
+  digitalWrite(IN1, forward ? HIGH : LOW);
+  digitalWrite(IN2, forward ? LOW : HIGH);
+  analogWrite(ENA, constrain(speed, 0, 255));
+}
+
+void setMotorRight(int speed, bool forward) {
+  digitalWrite(IN3, forward ? HIGH : LOW);
+  digitalWrite(IN4, forward ? LOW : HIGH);
+  analogWrite(ENB, constrain(speed, 0, 255));
+}
+
+bool isOnWhiteLine(int pin) {
+  int raw = digitalRead(pin);
+  return WHITE_IS_HIGH ? (raw == HIGH) : (raw == LOW);
+}
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(ENA, OUTPUT);
+  pinMode(ENB, OUTPUT);
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+
+  pinMode(leftIRSensor, INPUT);
+  pinMode(rightIRSensor, INPUT);
+}
+
+void loop() {
+  bool leftOnWhite = isOnWhiteLine(leftIRSensor);
+  bool rightOnWhite = isOnWhiteLine(rightIRSensor);
+
+  if (!leftOnWhite && !rightOnWhite) {
+
+    setMotorLeft(baseSpeed, true);
+    setMotorRight(baseSpeed, true);
+  } else if (leftOnWhite && !rightOnWhite) {
+  
+    setMotorLeft(turnSlowSpeed, true);
+    setMotorRight(turnFastSpeed, true);
+  } else if (!leftOnWhite && rightOnWhite) {
+    // White line under right sensor -> steer right
+    setMotorLeft(turnFastSpeed, true);
+    setMotorRight(turnSlowSpeed, true);
+  } else {
+   
+    setMotorLeft(baseSpeed, true);
+    setMotorRight(baseSpeed, true);
+  }
+}
