@@ -58,8 +58,8 @@ digitalWrite(IN4, LOW);
 void loop() {
 
 
-  bool buggyLeft = digitalRead(irsensorL);
-  bool buggyRight = digitalRead(irsensorR);
+  bool buggyLeft = digitalRead(leftIRSensor);
+  bool buggyRight = digitalRead(rightIRSensor);
 
 
  if (buggyLeft && !buggyRight){
@@ -72,7 +72,7 @@ void loop() {
   }
 
  else {
-  analogWrite(ENA, leftmotorbasics);
-  analogWrite(ENB, rightmotorbasics);
+  analogWrite(ENA, lMotorSpeed);
+  analogWrite(ENB, rMotorSpeed);
 
  }
