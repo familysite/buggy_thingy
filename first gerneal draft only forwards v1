@@ -55,3 +55,24 @@ digitalWrite(IN3, HIGH);
 digitalWrite(IN4, LOW); 
 }
 
+void loop() {
+
+
+  bool buggyLeft = digitalRead(irsensorL);
+  bool buggyRight = digitalRead(irsensorR);
+
+
+ if (buggyLeft && !buggyRight){
+  analogWrite(ENA, 60);
+  analogWrite(ENB, 20);
+
+ }else if (!buggyLeft && buggyRight){
+  analogWrite(ENA, 20);
+  analogWrite(ENB, 60);
+  }
+
+ else {
+  analogWrite(ENA, leftmotorbasics);
+  analogWrite(ENB, rightmotorbasics);
+
+ }
