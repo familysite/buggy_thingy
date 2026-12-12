@@ -45,6 +45,9 @@ pinMode(rightIRSensor, INPUT);
 analogWrite(ENA, lMotorSpeed); 
 analogWrite(ENB, rMotorSpeed); 
 
+  bool buggyLeft = digitalRead(leftIRSensor);
+  bool buggyRight = digitalRead(rightIRSensor);
+
 leftIRSensorValue =digitalRead(leftIRSensor);
 rightIRSensorValue =digitalRead(rightIRSensor);
 
@@ -55,7 +58,7 @@ digitalWrite(IN3, HIGH);
 digitalWrite(IN4, LOW); 
 }
 
-void loop() {
+
 
 
   bool buggyLeft = digitalRead(leftIRSensor);
