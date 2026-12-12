@@ -1,0 +1,57 @@
+// Motor A (Left)
+int ENA = 3; 
+int IN1 = 8; 
+int IN2 = 9; 
+
+// Motor B (Right)
+int ENB = 5; 
+int IN3 = 10; 
+int IN4 = 11;
+
+int baseSpeed = 120; 
+int turnSpeed = 140; 
+
+int leftIRSensor = 13; 
+int rightIRSensor = 6; 
+
+bool buggyLeft;
+bool buggyRight;
+
+void setup() {
+  pinMode(ENA, OUTPUT); 
+  pinMode(ENB, OUTPUT);
+  pinMode(IN1, OUTPUT); 
+  pinMode(IN2, OUTPUT); 
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT); 
+
+  pinMode(leftIRSensor, INPUT);
+  pinMode(rightIRSensor, INPUT);
+
+  // Set forward direction once
+  digitalWrite(IN1, HIGH); 
+  digitalWrite(IN2, LOW); 
+  digitalWrite(IN3, HIGH); 
+  digitalWrite(IN4, LOW); 
+} 
+
+void loop() { 
+  buggyLeft = digitalRead(leftIRSensor);
+  buggyRight = digitalRead(rightIRSensor);
+
+  if (buggyLeft && !buggyRight) {
+    // Rear-left sensor hits line -> Steer Right
+    analogWrite(ENA, turnSpeed);
+    analogWrite(ENB, 0);
+  } 
+  else if (!buggyLeft && buggyRight) {
+    // Rear-right sensor hits line -> Steer Left
+    analogWrite(ENA, 0);
+    analogWrite(ENB, turnSpeed);
+  } 
+  else {
+    // Drive straight
+    analogWrite(ENA, baseSpeed);
+    analogWrite(ENB, baseSpeed);
+  }
+}
